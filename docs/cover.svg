@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e7d32"/>
+      <stop offset="1" stop-color="#1b5e20"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="650" cy="110" r="150" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="120" cy="470" r="190" fill="#ffffff" fill-opacity="0.05"/>
+  <!-- timer body -->
+  <rect x="150" y="120" width="190" height="230" rx="28" fill="#fdd835"/>
+  <rect x="180" y="150" width="130" height="70" rx="10" fill="#1b5e20"/>
+  <circle cx="245" cy="285" r="32" fill="#ffffff"/>
+  <circle cx="245" cy="285" r="10" fill="#2e7d32"/>
+  <rect x="215" y="350" width="60" height="40" fill="#cfd8dc"/>
+  <!-- water drops -->
+  <path d="M245 175 C225 200 225 205 245 207 C265 205 265 200 245 175 Z" fill="#4fc3f7"/>
+  <path d="M440 150 C410 195 410 215 440 220 C470 215 470 195 440 150 Z" fill="#4fc3f7"/>
+  <path d="M520 240 C500 270 500 285 520 288 C540 285 540 270 520 240 Z" fill="#81d4fa"/>
+  <path d="M430 280 C415 305 415 318 430 320 C445 318 445 305 430 280 Z" fill="#b3e5fc"/>
+  <!-- cloud -->
+  <g fill="#ffffff">
+    <circle cx="590" cy="170" r="34"/>
+    <circle cx="630" cy="155" r="42"/>
+    <circle cx="676" cy="175" r="32"/>
+    <rect x="590" y="170" width="86" height="36" rx="4"/>
+  </g>
+  <text x="400" y="455" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff">Hozelock</text>
+  <text x="400" y="500" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#fff59d">Cloud Controller</text>
+</svg>

@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Hozelock Cloud Controller integration, created from the Gladys JavaScript template.
+- Hozelock Cloud Controller device (one per controller): `Watering` and `Schedule paused` switches, state read from the Hozelock cloud.
+- Scene triggers `watering_started` and `watering_stopped`, scene actions `water_now`, `stop_watering`, `pause_schedule` and `resume_schedule`, and the `controller_status` dashboard widget.
+- "Test the connection" button, and English, French, German and Spanish texts and documentation.
+
+### Changed
+
+- The integration is cloud only (`transports: ["cloud"]`). `@gladysassistant/integration-sdk` checked: 0.16.1 is the latest version.
+
+### Removed
+
+- The template demo devices, the Open-Meteo weather example and their tests, manifest entries and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-hozelock-cloud-controller/commits/main

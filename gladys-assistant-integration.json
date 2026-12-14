@@ -3,177 +3,432 @@
   "type": "device",
   "name": "Hozelock Cloud Controller",
   "description": {
-    "en": "Programmateurs d'arrosage Hozelock",
-    "fr": "Intégration Hozelock Cloud Controller pour Gladys Assistant.",
-    "de": "Hozelock Cloud Controller-Integration für Gladys Assistant.",
-    "es": "Integración de Hozelock Cloud Controller para Gladys Assistant."
+    "en": "Control Hozelock Cloud Controller watering timers",
+    "fr": "Pilotez vos programmateurs d'arrosage Hozelock Cloud Controller",
+    "de": "Hozelock Cloud Controller Bewässerungscomputer steuern",
+    "es": "Controle sus programadores de riego Hozelock Cloud Controller"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-hozelock-cloud-controller:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-hozelock-cloud-controller/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the hub id of your Hozelock Cloud Controller (6 characters, printed on the hub). The integration uses the unofficial Hozelock cloud API, which has no password: keep the hub id private.",
+        "fr": "Saisissez l'identifiant du hub de votre Hozelock Cloud Controller (6 caractères, imprimé sur le hub). L'intégration utilise l'API cloud non officielle de Hozelock, sans mot de passe : gardez cet identifiant privé.",
+        "de": "Geben Sie die Hub-ID Ihres Hozelock Cloud Controllers ein (6 Zeichen, auf dem Hub aufgedruckt). Die Integration nutzt die inoffizielle Hozelock-Cloud-API ohne Passwort: Halten Sie die Hub-ID geheim.",
+        "es": "Introduzca el identificador del hub de su Hozelock Cloud Controller (6 caracteres, impreso en el hub). La integración usa la API de nube no oficial de Hozelock, sin contraseña: mantenga el identificador en privado."
+      }
     },
     {
-      "key": "latitude",
+      "key": "hub_id",
+      "type": "string",
+      "label": {
+        "en": "Hub id",
+        "fr": "Identifiant du hub",
+        "de": "Hub-ID",
+        "es": "Identificador del hub"
+      },
+      "description": {
+        "en": "Id of the Hozelock hub.",
+        "fr": "Identifiant du hub Hozelock.",
+        "de": "ID des Hozelock-Hubs.",
+        "es": "Identificador del hub de Hozelock."
+      },
+      "placeholder": {
+        "en": "e.g. A1B2C3",
+        "fr": "ex. A1B2C3",
+        "de": "z. B. A1B2C3",
+        "es": "p. ej. A1B2C3"
+      },
+      "required": true
+    },
+    {
+      "key": "controller_id",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Controller number",
+        "fr": "Numéro du programmateur",
+        "de": "Nummer der Steuerung",
+        "es": "Número del controlador"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Position of the controller on the hub: 0 for the first one.",
+        "fr": "Position du programmateur sur le hub : 0 pour le premier.",
+        "de": "Position der Steuerung am Hub: 0 für die erste.",
+        "es": "Posición del controlador en el hub: 0 para el primero."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 0,
+      "min": 0,
+      "max": 9
+    },
+    {
+      "key": "water_duration",
+      "type": "number",
+      "label": {
+        "en": "Watering duration (min)",
+        "fr": "Durée d'arrosage (min)",
+        "de": "Bewässerungsdauer (Min.)",
+        "es": "Duración del riego (min)"
+      },
+      "description": {
+        "en": "Minutes of watering started from the Gladys switch or widget.",
+        "fr": "Minutes d'arrosage lancées depuis l'interrupteur ou le widget Gladys.",
+        "de": "Minuten Bewässerung, gestartet über den Gladys-Schalter oder das Widget.",
+        "es": "Minutos de riego iniciados desde el interruptor o el widget de Gladys."
+      },
+      "required": false,
+      "default": 10,
+      "min": 1,
+      "max": 120
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "watering_started",
+      "label": {
+        "en": "Watering started",
+        "fr": "Arrosage démarré",
+        "de": "Bewässerung gestartet",
+        "es": "Riego iniciado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The controller started watering (schedule, app or Gladys).",
+        "fr": "Le programmateur a démarré l'arrosage (programme, appli ou Gladys).",
+        "de": "Die Steuerung hat die Bewässerung gestartet (Zeitplan, App oder Gladys).",
+        "es": "El controlador inició el riego (programa, app o Gladys)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Controller",
+            "fr": "Programmateur",
+            "de": "Steuerung",
+            "es": "Controlador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "controller",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Controller name",
+            "fr": "Nom du programmateur",
+            "de": "Name der Steuerung",
+            "es": "Nombre del controlador"
+          }
+        }
+      ]
+    },
+    {
+      "key": "watering_stopped",
+      "label": {
+        "en": "Watering stopped",
+        "fr": "Arrosage terminé",
+        "de": "Bewässerung beendet",
+        "es": "Riego terminado"
+      },
+      "description": {
+        "en": "The controller stopped watering.",
+        "fr": "Le programmateur a arrêté l'arrosage.",
+        "de": "Die Steuerung hat die Bewässerung beendet.",
+        "es": "El controlador detuvo el riego."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Controller",
+            "fr": "Programmateur",
+            "de": "Steuerung",
+            "es": "Controlador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "controller",
+          "type": "string",
+          "label": {
+            "en": "Controller name",
+            "fr": "Nom du programmateur",
+            "de": "Name der Steuerung",
+            "es": "Nombre del controlador"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "water_now",
+      "label": {
+        "en": "Water now",
+        "fr": "Arroser maintenant",
+        "de": "Jetzt bewässern",
+        "es": "Regar ahora"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Start watering for a given duration.",
+        "fr": "Lance un arrosage pour une durée donnée.",
+        "de": "Startet eine Bewässerung für eine bestimmte Dauer.",
+        "es": "Inicia un riego durante un tiempo dado."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Controller",
+            "fr": "Programmateur",
+            "de": "Steuerung",
+            "es": "Controlador"
+          },
+          "required": true
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Duration (min)",
+            "fr": "Durée (min)",
+            "de": "Dauer (Min.)",
+            "es": "Duración (min)"
+          },
+          "description": {
+            "en": "Empty: the duration set in the configuration.",
+            "fr": "Vide : la durée définie dans la configuration.",
+            "de": "Leer: die in der Konfiguration eingestellte Dauer.",
+            "es": "Vacío: la duración definida en la configuración."
+          },
+          "required": false,
+          "min": 1,
+          "max": 120
+        }
+      ],
+      "outputs": [
+        {
+          "key": "success",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_watering",
+      "label": {
+        "en": "Stop watering",
+        "fr": "Arrêter l'arrosage",
+        "de": "Bewässerung stoppen",
+        "es": "Detener el riego"
+      },
+      "description": {
+        "en": "Stop the watering in progress.",
+        "fr": "Arrête l'arrosage en cours.",
+        "de": "Stoppt die laufende Bewässerung.",
+        "es": "Detiene el riego en curso."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Controller",
+            "fr": "Programmateur",
+            "de": "Steuerung",
+            "es": "Controlador"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "success",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pause_schedule",
+      "label": {
+        "en": "Pause the schedule",
+        "fr": "Mettre le programme en pause",
+        "de": "Zeitplan pausieren",
+        "es": "Pausar el programa"
+      },
+      "description": {
+        "en": "Skip scheduled waterings for some days (rain, holidays).",
+        "fr": "Suspend les arrosages programmés pendant quelques jours (pluie, vacances).",
+        "de": "Setzt geplante Bewässerungen für einige Tage aus (Regen, Urlaub).",
+        "es": "Suspende los riegos programados unos días (lluvia, vacaciones)."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Controller",
+            "fr": "Programmateur",
+            "de": "Steuerung",
+            "es": "Controlador"
+          },
+          "required": true
+        },
+        {
+          "key": "days",
+          "type": "number",
+          "label": {
+            "en": "Days",
+            "fr": "Jours",
+            "de": "Tage",
+            "es": "Días"
+          },
+          "required": false,
+          "default": 1,
+          "min": 1,
+          "max": 30
+        }
+      ],
+      "outputs": [
+        {
+          "key": "success",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "resume_schedule",
+      "label": {
+        "en": "Resume the schedule",
+        "fr": "Reprendre le programme",
+        "de": "Zeitplan fortsetzen",
+        "es": "Reanudar el programa"
+      },
+      "description": {
+        "en": "Cancel the pause: scheduled waterings run again.",
+        "fr": "Annule la pause : les arrosages programmés reprennent.",
+        "de": "Hebt die Pause auf: geplante Bewässerungen laufen wieder.",
+        "es": "Cancela la pausa: los riegos programados se reanudan."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Controller",
+            "fr": "Programmateur",
+            "de": "Steuerung",
+            "es": "Controlador"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "success",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "controller_status",
+      "label": {
+        "en": "Watering controller",
+        "fr": "Programmateur d'arrosage",
+        "de": "Bewässerungssteuerung",
+        "es": "Programador de riego"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Watering state, next run and water now / stop buttons.",
+        "fr": "État de l'arrosage, prochain passage et boutons arroser / arrêter.",
+        "de": "Bewässerungsstatus, nächster Lauf und Schaltflächen Start / Stopp.",
+        "es": "Estado del riego, próximo riego y botones regar / detener."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 30
     }
   ]
 }

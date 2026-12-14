@@ -202,3 +202,24 @@ test('field placeholders are multi-language objects', () => {
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
   }
 });
+
+test('every multi-language text of the manifest has en, fr, de and es', () => {
+  const missing = [];
+  const walk = (node, path) => {
+    if (Array.isArray(node)) return node.forEach((n, i) => walk(n, `${path}[${i}]`));
+    if (node === null || typeof node !== 'object') return;
+    if (typeof node.en === 'string') {
+      for (const lang of ['fr', 'de', 'es']) {
+        if (typeof node[lang] !== 'string' || node[lang] === '') missing.push(`${path}.${lang}`);
+      }
+      return;
+    }
+    for (const [key, value] of Object.entries(node)) walk(value, `${path}.${key}`);
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
+});
+
+test('the integration is cloud only: no prefer-local toggle is needed', () => {
+  assert.deepEqual(manifest.transports, ['cloud']);
+});
