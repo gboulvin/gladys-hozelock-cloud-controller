@@ -2,7 +2,7 @@
   "name": "gladys-hozelock-cloud-controller",
   "version": "1.0.0",
   "private": true,
-  "description": "Gladys Assistant external integration for Hozelock Cloud Controller watering timers.",,
+  "description": "Gladys Assistant external integration for Hozelock Cloud Controller watering timers.",
   "type": "module",
   "main": "index.js",
   "scripts": {
