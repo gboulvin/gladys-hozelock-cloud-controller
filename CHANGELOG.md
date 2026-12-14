@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Added
 
 - Hozelock Cloud Controller device (one per controller): `Watering` and `Schedule paused` switches, state read from the Hozelock cloud.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, the Open-Meteo weather example and their tests, manifest entries and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-hozelock-cloud-controller/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-hozelock-cloud-controller/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-hozelock-cloud-controller/releases/tag/v1.1.0
